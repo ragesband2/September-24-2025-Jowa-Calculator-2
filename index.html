@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jowa Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .tab-button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .tab-button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .tab-button.active {
+            background-color: #2c3e50;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: white;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .clickable:hover {
+            background-color: #e3f2fd;
+        }
+        
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #3498db, 0 0 20px #3498db; }
+            to { box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #3498db, 0 0 40px #3498db; }
+        }
+        
+        .color-shift {
+            animation: hueShift 2s ease-in-out;
+        }
+        
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        .audio-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e74c3c;
+            font-weight: bold;
+            opacity: 0;
+            animation: pulse 1s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin: 30px 0 20px 0;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        .note {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧮 Jowa Calculator 🧮</h1>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'yearToSeconds')">Year to Seconds</button>
+            <button class="tab-button" onclick="openTab(event, 'monthlyDays')">Monthly Days</button>
+            <button class="tab-button" onclick="openTab(event, 'annualJowas')">Annual Jowas</button>
+        </div>
+        
+        <!-- Year to Seconds Tab -->
+        <div id="yearToSeconds" class="tab-content active">
+            <h2 class="section-title">Year to Seconds Converter</h2>
+            <p class="note">Each year has 365 days × 31,536,000 seconds = 11.5 billion jowas</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Years</th>
+                        <th>Calculation</th>
+                        <th>Total Jowas</th>
+                        <th>In Billions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>1 year</td>
+                        <td>1 × 365 × 31,536,000</td>
+                        <td>11,510,640,000</td>
+                        <td>11.5 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>2 years</td>
+                        <td>2 × 365 × 31,536,000</td>
+                        <td>23,021,280,000</td>
+                        <td>23.0 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>3 years</td>
+                        <td>3 × 365 × 31,536,000</td>
+                        <td>34,531,920,000</td>
+                        <td>34.5 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>4 years</td>
+                        <td>4 × 365 × 31,536,000</td>
+                        <td>46,042,560,000</td>
+                        <td>46.0 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>5 years</td>
+                        <td>5 × 365 × 31,536,000</td>
+                        <td>57,553,200,000</td>
+                        <td>57.5 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>6 years</td>
+                        <td>6 × 365 × 31,536,000</td>
+                        <td>69,063,840,000</td>
+                        <td>69.0 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>7 years</td>
+                        <td>7 × 365 × 31,536,000</td>
+                        <td>80,574,480,000</td>
+                        <td>80.5 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>8 years</td>
+                        <td>8 × 365 × 31,536,000</td>
+                        <td>92,085,120,000</td>
+                        <td>92.0 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>9 years</td>
+                        <td>9 × 365 × 31,536,000</td>
+                        <td>103,595,760,000</td>
+                        <td>103.5 billion</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>10 years</td>
+                        <td>10 × 365 × 31,536,000</td>
+                        <td>115,106,400,000</td>
+                        <td>115.0 billion</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p class="note"><strong>Total for 10 years:</strong> 115,106,400,000 jowas (115.0 billion)</p>
+        </div>
+        
+        <!-- Monthly Days Tab -->
+        <div id="monthlyDays" class="tab-content">
+            <h2 class="section-title">Monthly Day Calculations</h2>
+            <p class="note">Calculating jowas for each day in a 31-day month (Day × Day value)</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Calculation</th>
+                        <th>Total Jowas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 1</td>
+                        <td>1 × 1</td>
+                        <td>1 jowa</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 2</td>
+                        <td>2 × 2</td>
+                        <td>4 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 3</td>
+                        <td>3 × 3</td>
+                        <td>9 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 4</td>
+                        <td>4 × 4</td>
+                        <td>16 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 5</td>
+                        <td>5 × 5</td>
+                        <td>25 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 6</td>
+                        <td>6 × 6</td>
+                        <td>36 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 7</td>
+                        <td>7 × 7</td>
+                        <td>49 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 8</td>
+                        <td>8 × 8</td>
+                        <td>64 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 9</td>
+                        <td>9 × 9</td>
+                        <td>81 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 10</td>
+                        <td>10 × 10</td>
+                        <td>100 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 11</td>
+                        <td>11 × 11</td>
+                        <td>121 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 12</td>
+                        <td>12 × 12</td>
+                        <td>144 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 13</td>
+                        <td>13 × 13</td>
+                        <td>169 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 14</td>
+                        <td>14 × 14</td>
+                        <td>196 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 15</td>
+                        <td>15 × 15</td>
+                        <td>225 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 16</td>
+                        <td>16 × 16</td>
+                        <td>256 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 17</td>
+                        <td>17 × 17</td>
+                        <td>289 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 18</td>
+                        <td>18 × 18</td>
+                        <td>324 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 19</td>
+                        <td>19 × 19</td>
+                        <td>361 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 20</td>
+                        <td>20 × 20</td>
+                        <td>400 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 21</td>
+                        <td>21 × 21</td>
+                        <td>441 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 22</td>
+                        <td>22 × 22</td>
+                        <td>484 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 23</td>
+                        <td>23 × 23</td>
+                        <td>529 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 24</td>
+                        <td>24 × 24</td>
+                        <td>576 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 25</td>
+                        <td>25 × 25</td>
+                        <td>625 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 26</td>
+                        <td>26 × 26</td>
+                        <td>676 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 27</td>
+                        <td>27 × 27</td>
+                        <td>729 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 28</td>
+                        <td>28 × 28</td>
+                        <td>784 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 29</td>
+                        <td>29 × 29</td>
+                        <td>841 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 30</td>
+                        <td>30 × 30</td>
+                        <td>900 jowas</td>
+                    </tr>
+                    <tr class="clickable" onclick="triggerEffects(this)">
+                        <td>Day 31</td>
+                        <td>31 × 31</td>
+                        <td>961 jowas</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <p class="note"><strong>Total for 31 days:</strong> 961 jowas</p>
+        </div>
+        
+        <!-- Annual Jowas Tab -->
+        <div id="annualJowas" class="tab-content">
+            <h2 class="section-title">Annual Jowas Calculation</h2>
+            <p class="note">Calculating annual jowas based on different day counts (365 vs 366 days)</p>
+            
+            <div style="display: flex; gap: 30px;">
+                <div style="flex: 1;">
+                    <h3>No Leap Year (365 days): 11,111 jowas/year</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Years</th>
+                                <th>Calculation</th>
+                                <th>Total Jowas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>1 year</td>
+                                <td>1 × 365 × 11,111</td>
+                                <td>4,055,515 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>2 years</td>
+                                <td>2 × 365 × 11,111</td>
+                                <td>8,111,030 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>3 years</td>
+                                <td>3 × 365 × 11,111</td>
+                                <td>12,166,545 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>4 years</td>
+                                <td>4 × 365 × 11,111</td>
+                                <td>16,222,060 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>5 years</td>
+                                <td>5 × 365 × 11,111</td>
+                                <td>20,277,575 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>6 years</td>
+                                <td>6 × 365 × 11,111</td>
+                                <td>24,333,090 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>7 years</td>
+                                <td>7 × 365 × 11,111</td>
+                                <td>28,388,605 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>8 years</td>
+                                <td>8 × 365 × 11,111</td>
+                                <td>32,444,120 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>9 years</td>
+                                <td>9 × 365 × 11,111</td>
+                                <td>36,499,635 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>10 years</td>
+                                <td>10 × 365 × 11,111</td>
+                                <td>40,555,150 jowas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p class="note"><strong>Total for 10 years (no leap year):</strong> 40,555,150 jowas</p>
+                </div>
+                
+                <div style="flex: 1;">
+                    <h3>With Leap Year (366 days): 11,168 jowas/year</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Years</th>
+                                <th>Calculation</th>
+                                <th>Total Jowas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>1 year</td>
+                                <td>1 × 366 × 11,168</td>
+                                <td>4,087,488 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>2 years</td>
+                                <td>2 × 366 × 11,168</td>
+                                <td>8,174,976 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>3 years</td>
+                                <td>3 × 366 × 11,168</td>
+                                <td>12,262,464 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>4 years</td>
+                                <td>4 × 366 × 11,168</td>
+                                <td>16,349,952 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>5 years</td>
+                                <td>5 × 366 × 11,168</td>
+                                <td>20,437,440 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>6 years</td>
+                                <td>6 × 366 × 11,168</td>
+                                <td>24,524,928 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>7 years</td>
+                                <td>7 × 366 × 11,168</td>
+                                <td>28,612,416 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>8 years</td>
+                                <td>8 × 366 × 11,168</td>
+                                <td>32,699,904 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>9 years</td>
+                                <td>9 × 366 × 11,168</td>
+                                <td>36,787,392 jowas</td>
+                            </tr>
+                            <tr class="clickable" onclick="triggerEffects(this)">
+                                <td>10 years</td>
+                                <td>10 × 366 × 11,168</td>
+                                <td>40,874,880 jowas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <p class="note"><strong>Total for 10 years (with leap year):</strong> 40,874,880 jowas</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching function
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Hide all tab contents
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all tab buttons
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            // Show the selected tab content and mark button as active
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Function to trigger visual and audio effects
+        function triggerEffects(element) {
+            // Reset previous effects
+            element.classList.remove('glow-effect', 'color-shift');
+            
+            // Create audio indicator
+            const audioIndicator = document.createElement('div');
+            audioIndicator.className = 'audio-indicator';
+            audioIndicator.textContent = '🎵';
+            element.appendChild(audioIndicator);
+            
+            // Apply visual effects
+            setTimeout(() => {
+                element.classList.add('glow-effect');
+                setTimeout(() => {
+                    element.classList.remove('glow-effect');
+                    element.classList.add('color-shift');
+                    setTimeout(() => {
+                        element.classList.remove('color-shift');
+                        element.removeChild(audioIndicator);
+                    }, 2000);
+                }, 2000);
+            }, 100);
+            
+            // Play audio (using Web Audio API)
+            playAudio();
+        }
+
+        // Function to play audio
+        function playAudio() {
+            try {
+                // Create audio context
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Create oscillatorconst oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Set up oscillator
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                
+                // Set up gain node
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                
+                // Start and stop the oscillator
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (error) {
+                console.log('Audio not supported in this browser');
+            }
+        }
+
+        // Initialize first tab
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('.tab-button').click();
+        });
+    </script>
+</body>
+</html>
